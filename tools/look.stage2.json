@@ -1,0 +1,35 @@
+{
+  "format": "prismweave.look",
+  "version": 3,
+  "nodes": [
+    {"id": "world", "op": "time"},
+    {"id": "phase", "op": "phase"},
+    {"id": "uv", "op": "u"},
+    {"id": "scan", "op": "fract", "args": ["uv"]},
+    {"id": "pulse", "op": "wave", "args": ["world"]},
+    {"id": "edge", "op": "rim"},
+    {"id": "edgePower", "op": "pow", "args": ["edge", 2]},
+    {"id": "signal", "op": "max", "args": ["pulse", "edgePower"]},
+    {"id": "charge", "op": "multiply", "args": ["signal", "phase"]},
+    {"id": "rough", "op": "mix", "args": [0.62, 0.16, "charge"]},
+    {"id": "glow", "op": "multiply", "args": ["charge", 2.8]}
+  ],
+  "unreal": {
+    "metallic": 0.76,
+    "anisotropy": 0.72,
+    "angleDegrees": 24,
+    "roughNode": "rough",
+    "glowNode": "glow",
+    "glowColor": [0.04, 0.62, 1.0]
+  },
+  "unity": {
+    "metallic": 0.48,
+    "roughNode": "rough",
+    "glowNode": "glow",
+    "glowColor": [1.0, 0.22, 0.04]
+  },
+  "lights": [
+    {"position": [0, 0.35, 0], "bone": "leftTip", "direction": [0.2, -0.8, -1.2], "innerDegrees": 10, "outerDegrees": 28, "color": [0.08, 0.58, 1.0], "intensity": 14, "radius": 4.5, "powerNode": "pulse", "shadow": true},
+    {"position": [0, 0.35, 0], "bone": "rightTip", "direction": [-0.2, -0.8, -1.2], "innerDegrees": 10, "outerDegrees": 28, "color": [1.0, 0.26, 0.05], "intensity": 14, "radius": 4.5, "powerNode": "pulse", "shadow": true}
+  ]
+}

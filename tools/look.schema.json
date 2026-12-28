@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "棱光模型外观配方 v1～v4",
+  "description": "UTF-8，最多 16 KiB，不含重复字段。v3 增加数学节点，v4 增加材质区域和玻璃；玻璃支持吸收和色散。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version"],
+  "allOf": [
+    {"if":{"properties":{"version":{"maximum":3}}},"then":{"properties":{"layers":false,"unreal":{"properties":{"glass":false}},"unity":{"properties":{"glass":false}}}}},
+    {"if":{"properties":{"version":{"const":2}}},"then":{"properties":{"nodes":{"items":{"properties":{"op":{"not":{"enum":["time","min","max","abs","pow","fract","noise"]}}}}}}}}
+  ],
+  "properties": {
+    "format": {"const": "prismweave.look"},
+    "version": {"enum": [1, 2, 3, 4]},
+    "layers": {"type":"array","minItems":1,"maxItems":32,"items":{
+      "type":"object","additionalProperties":false,"required":["material","finish"],
+      "properties":{
+        "side":{"enum":["both","unreal","unity"],"default":"both"},
+        "material":{"oneOf":[{"type":"integer","minimum":-1,"maximum":65535},{"type":"string","pattern":"\\S","maxLength":128}]},
+        "finish":{"$ref":"#/$defs/finish"}
+      }
+    }},
+    "nodes": {"type":"array","minItems":1,"maxItems":16,"items":{"$ref":"#/$defs/node"},"description":"按顺序计算，id 唯一，输入只能引用前面的节点。每步限幅 ±256。"},
+    "unreal": {"$ref": "#/$defs/finish"},
+    "unity": {"$ref": "#/$defs/finish"},
+    "lights": {"type": "array", "maxItems": 4, "items": {"$ref": "#/$defs/lamp"}}
+  },
+  "anyOf": [
+    {"required": ["layers"]},
+    {"required": ["unreal"]},
+    {"required": ["unity"]},
+    {"required": ["lights"], "properties": {"lights": {"minItems": 1}}}
+  ],
+  "if": {"properties": {"version": {"const": 1}}},
+  "then": {
+    "properties": {
+      "nodes": false,
+      "unreal": {"$ref": "#/$defs/legacy"}, "unity": {"$ref": "#/$defs/legacy"},
+      "lights": {"type": "array", "items": {"type": "object", "properties": {"direction": false, "innerDegrees": false, "outerDegrees": false, "powerNode": false, "bone": false}}}
+    }
+  },
+  "$defs": {
+    "legacy": {"type": "object", "properties": {"metalNode": false, "roughNode": false, "glowNode": false, "glowColor": false}},
+    "ref": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$"},
+    "node": {
+      "type": "object", "additionalProperties": false, "required": ["id", "op"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ref"},
+        "op": {"type": "string", "description": "phase 是动作进度，time 是世界秒，u、v 是贴图坐标，rim 是边缘，metallic、roughness 是输入材质；第二阶段增加 abs、min、max、pow、fract。wave 每 1 周期从 0 升到 1 再降到 0；saturate 限幅 0～1。"},
+        "args": {"type": "array", "items": {"oneOf": [{"$ref": "#/$defs/ref"}, {"type": "number", "minimum": -16, "maximum": 16}]}}
+      },
+      "oneOf": [
+        {"properties": {"op": {"enum": ["phase", "u", "v", "rim", "metallic", "roughness", "time"]}, "args": {"type": "array", "maxItems": 0}}},
+        {"required": ["args"], "properties": {"op": {"enum": ["constant", "wave", "saturate", "abs", "fract"]}, "args": {"type": "array", "minItems": 1, "maxItems": 1}}},
+        {"required": ["args"], "properties": {"op": {"enum": ["add", "multiply"]}, "args": {"type": "array", "minItems": 2, "maxItems": 2}}},
+        {"required": ["args"], "properties": {"op": {"enum": ["mix"]}, "args": {"type": "array", "minItems": 3, "maxItems": 3}}},
+        {"required": ["args"], "properties": {"op": {"enum": ["min", "max", "pow", "noise"]}, "args": {"type": "array", "minItems": 2, "maxItems": 2}}}
+      ]
+    },
+    "unit": {"type": "number", "minimum": 0, "maximum": 1},
+    "finish": {
+      "type": "object", "minProperties": 1, "additionalProperties": false,
+      "properties": {
+        "glass": {
+          "type":"object", "additionalProperties":false, "required":["transmission"],
+          "properties":{
+            "transmission":{"$ref":"#/$defs/unit"},
+            "transmissionNode":{"$ref":"#/$defs/ref","description":"逐像素透射倍率，限幅 0 到 1"},
+            "ior":{"type":"number","minimum":1,"maximum":2.5,"default":1.5},
+            "thickness":{"type":"number","minimum":0,"maximum":2,"default":0.16},
+            "tint":{"type":"array","minItems":3,"maxItems":3,"items":{"$ref":"#/$defs/unit"},"default":[1,1,1]},
+            "absorption":{"type":"number","minimum":0,"maximum":8,"default":0,"description":"光在玻璃厚度内的吸收强度，越大越暗"},
+            "dispersion":{"type":"number","minimum":0,"maximum":0.08,"default":0,"description":"色散强度，按 RGB 三个波段轻微分离折射方向"}
+          }
+        },
+        "metallic": {"$ref": "#/$defs/unit", "description": "覆盖金属度，1 为纯金属"},
+        "roughness": {"$ref": "#/$defs/unit", "description": "覆盖粗糙度，越小越光滑"},
+        "anisotropy": {"$ref": "#/$defs/unit", "description": "拉丝系数，仍乘原方向图蓝通道"},
+        "angleDegrees": {"type": "number", "minimum": -360, "maximum": 360, "description": "相对第一套 UV 切线旋转的角度"},
+        "emissionScale": {"type": "number", "minimum": 0, "maximum": 8, "default": 1},
+        "metalNode": {"$ref": "#/$defs/ref", "description": "最终金属度 0～1"},
+        "roughNode": {"$ref": "#/$defs/ref", "description": "最终粗糙度 0～1"},
+        "glowNode": {"$ref": "#/$defs/ref", "description": "附加发光强度 0～8"},
+        "glowColor": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/unit"}, "default": [1,1,1]}
+      },
+      "dependentRequired": {"glowColor": ["glowNode"]}
+    },
+    "lamp": {
+      "type": "object", "additionalProperties": false,
+      "required": ["position", "color", "radius", "intensity"],
+      "properties": {
+        "position": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": -16, "maximum": 16}, "description": "相对预览中心的右、上、朝初始观察者的距离，单位为格"},
+        "color": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/unit"}, "description": "线性 RGB"},
+        "radius": {"type": "number", "minimum": 0.25, "maximum": 16},
+        "intensity": {"type": "number", "minimum": 0, "maximum": 32},
+        "bone": {"type": "string", "minLength": 1, "maxLength": 64, "description": "动作骨骼名；灯位会跟随该骨骼，position 是相对偏移"},
+        "shadow": {"type": "boolean", "default": false, "description": "近景场景或屏幕模式下检查方块遮挡"},
+        "direction": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": -16, "maximum": 16}, "description": "从灯向外的非零方向，与 position 同坐标系"},
+        "innerDegrees": {"type": "number", "minimum": 0, "maximum": 89},
+        "outerDegrees": {"type": "number", "minimum": 1, "maximum": 90, "description": "比内半角至少大 1 度"},
+        "powerNode": {"$ref": "#/$defs/ref", "description": "强度倍率 0～1，不允许直接或间接引用逐像素输入"}
+      },
+      "dependentRequired": {"direction": ["innerDegrees", "outerDegrees"], "innerDegrees": ["direction", "outerDegrees"], "outerDegrees": ["direction", "innerDegrees"]}
+    }
+  }
+}

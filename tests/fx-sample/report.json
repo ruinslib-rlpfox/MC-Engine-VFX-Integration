@@ -1,0 +1,35 @@
+{
+  "engine": "UE",
+  "name": "Lagoon",
+  "slot": 0,
+  "slotName": "0",
+  "sourceColors": "linear",
+  "blend": "translucent",
+  "lighting": "unlit",
+  "mapped": {
+    "Roughness": "Roughness",
+    "IOR": "IOR",
+    "Transmission": "Transmission",
+    "BaseColorTexture": "BaseMap"
+  },
+  "ignored": [],
+  "images": {
+    "base": [
+      32,
+      32
+    ]
+  },
+  "sprite": "prismweave:textures/fx/5776bacad143ad8dc6f9dcf8.png",
+  "notes": [
+    "使用参数和贴图转换，不执行源引擎的着色器。"
+  ],
+  "outputs": [
+    "base.png",
+    "bound.fx.json",
+    "look.json",
+    "model.glb",
+    "particle-pack.zip",
+    "particle.fxmat.json",
+    "surface.json"
+  ]
+}

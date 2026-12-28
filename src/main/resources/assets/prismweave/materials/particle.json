@@ -1,0 +1,34 @@
+{
+  "Properties": {
+    "BlendMode": "BLEND_Additive",
+    "BlockLightRadius": 1.6,
+    "BlockLightStrength": 0.28,
+    "ScalarParameterValues": [
+      {"ParameterInfo":{"Name":"EmissiveIntensity"}, "ParameterValue":2.6},
+      {"ParameterInfo":{"Name":"Opacity"}, "ParameterValue":0.88},
+      {"ParameterInfo":{"Name":"Falloff"}, "ParameterValue":3.8},
+      {"ParameterInfo":{"Name":"DepthFadeDistance"}, "ParameterValue":12}
+    ],
+    "VectorParameterValues": [
+      {"ParameterInfo":{"Name":"EmissiveColor"}, "ParameterValue":{"R":0.82,"G":0.96,"B":1,"A":1}}
+    ],
+    "TextureParameterValues": [],
+    "TextureMap": {},
+    "Graph": {
+      "Libraries": ["particle_fx"],
+      "Nodes": [
+        {"Id":"rgb", "Op":"MaterialExpressionVectorParameter", "Name":"EmissiveColor"},
+        {"Id":"gain", "Op":"ScalarParameter", "Name":"EmissiveIntensity"},
+        {"Id":"tint", "Op":"Multiply", "Inputs":["rgb","gain"]},
+        {"Id":"particle", "Op":"ParticleColor"},
+        {"Id":"sprite", "Op":"Sprite"},
+        {"Id":"base", "Op":"Multiply", "Inputs":["particle","sprite"]},
+        {"Id":"light", "Op":"Multiply", "Inputs":["base","tint"]},
+        {"Id":"age", "Op":"ParticleRelativeTime"},
+        {"Id":"pulse", "Op":"MaterialExpressionMaterialFunctionCall", "Function":"MF_EventLight", "Inputs":{"Age":"age"}},
+        {"Id":"glow", "Op":"Multiply", "Inputs":["pulse","light"]}
+      ],
+      "Outputs":{"EmissiveColor":"glow"}
+    }
+  }
+}

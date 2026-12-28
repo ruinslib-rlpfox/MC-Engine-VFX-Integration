@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.rlpfox.prismweave.mixin",
+  "client": ["WorldProjectionMixin", "EntityModelMixin", "EntityCubeMixin"],
+  "injectors": {"defaultRequire": 0}
+}

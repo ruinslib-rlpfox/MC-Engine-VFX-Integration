@@ -1,0 +1,16 @@
+{
+  "key.category.prismweave.prism": "PrismWeave",
+  "key.prismweave.menu": "Open PrismWeave",
+  "key.prismweave.effects": "Quick effect switches",
+  "key.prismweave.sword": "Tideblade",
+  "key.prismweave.manta": "Manta",
+  "key.prismweave.clip": "Particle clip",
+  "key.prismweave.gpu": "GPU fountain",
+  "key.prismweave.star_rain": "Star rain",
+  "key.prismweave.school": "Manta school",
+  "key.prismweave.stats": "Model and particle stats",
+  "key.prismweave.performance": "Particle performance",
+  "key.prismweave.stop_particles": "Stop particle previews",
+  "key.prismweave.pair": "UE and Unity side by side",
+  "key.prismweave.quality": "Quality"
+}

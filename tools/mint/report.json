@@ -1,0 +1,28 @@
+{
+  "engine": "Unity",
+  "name": "薄荷辉光",
+  "slot": 0,
+  "slotName": null,
+  "sourceColors": "linear",
+  "blend": "translucent",
+  "lighting": "unlit",
+  "mapped": {
+    "_BaseColor": "BaseColor",
+    "Intensity": "EmissiveIntensity",
+    "Falloff": "Falloff",
+    "_SoftParticlesFarFadeDistance": "SoftParticlesFarFadeDistance"
+  },
+  "ignored": [],
+  "images": {},
+  "sprite": null,
+  "notes": [
+    "模型预览对普通透明面使用裁切近似；粒子保留原混合。",
+    "使用参数和贴图转换，不执行源引擎的着色器。",
+    "模型底色限制在 0 到 1；粒子保留高亮颜色。"
+  ],
+  "outputs": [
+    "look.json",
+    "particle.fxmat.json",
+    "surface.json"
+  ]
+}

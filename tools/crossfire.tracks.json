@@ -1,0 +1,11 @@
+{
+  "length": 240, "loop": true,
+  "tracks": [
+    {"name":"金焰 · UE", "emitter":"unreal_emitter.json", "material":"gold/particle.fxmat.json", "duration":210,
+      "keys":{"X":[[0,-0.9,"SMOOTH"],[160,0.9,"LINEAR"]],"ALPHA":[[0,0,"LINEAR"],[16,1,"HOLD"],[165,1,"SMOOTH"],[209,0,"LINEAR"]]}},
+    {"name":"薄荷 · Unity", "emitter":"unity_emitter.json", "material":"mint/particle.fxmat.json", "start":30,
+      "keys":{"X":[[0,0.9,"SMOOTH"],[130,-0.9,"LINEAR"]],"Y":[[0,0.3,"LINEAR"]],"ALPHA":[[0,0,"LINEAR"],[16,1,"HOLD"],[160,1,"SMOOTH"],[209,0,"LINEAR"]]}},
+    {"name":"交汇 · 混合", "emitter":"unity_emitter.json", "material":"gold/particle.fxmat.json", "start":80,"duration":70,
+      "keys":{"Y":[[0,0.75,"SMOOTH"],[69,1.2,"LINEAR"]],"SIZE":[[0,0.1,"SMOOTH"],[22,2.4,"SMOOTH"],[69,0,"HOLD"]],"ALPHA":[[0,1,"LINEAR"],[69,0,"LINEAR"]]}}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "Properties": {
+    "BlendMode": "BLEND_Translucent",
+    "ScalarParameterValues": [
+      {"ParameterInfo":{"Name":"EmissiveIntensity"}, "ParameterValue":3.2},
+      {"ParameterInfo":{"Name":"Opacity"}, "ParameterValue":0.86},
+      {"ParameterInfo":{"Name":"Falloff"}, "ParameterValue":2.3},
+      {"ParameterInfo":{"Name":"DepthFadeDistance"}, "ParameterValue":14}
+    ]
+  }
+}

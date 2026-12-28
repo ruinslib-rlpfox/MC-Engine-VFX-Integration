@@ -1,0 +1,13 @@
+{
+  "Properties": {
+    "LightingMode": "unlit",
+    "BlendMode": "BLEND_Additive",
+    "VectorParameterValues": [
+      {"ParameterName":"EmissiveColor","ParameterValue":{"R":1,"G":0.62,"B":0.35,"A":1}}
+    ],
+    "ScalarParameterValues": [
+      {"ParameterName":"EmissiveIntensity","ParameterValue":3},
+      {"ParameterName":"Falloff","ParameterValue":3.5}
+    ]
+  }
+}

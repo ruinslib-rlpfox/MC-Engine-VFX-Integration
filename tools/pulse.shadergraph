@@ -1,0 +1,14 @@
+{"m_Type":"UnityEditor.ShaderGraph.GraphData","m_ObjectId":"pulse","m_Nodes":[{"m_Id":"clock"},{"m_Id":"abs"},{"m_Id":"gain"},{"m_Id":"out"}],"m_Edges":[{"m_OutputSlot":{"m_Node":{"m_Id":"clock"},"m_SlotId":1},"m_InputSlot":{"m_Node":{"m_Id":"abs"},"m_SlotId":0}},{"m_OutputSlot":{"m_Node":{"m_Id":"abs"},"m_SlotId":1},"m_InputSlot":{"m_Node":{"m_Id":"gain"},"m_SlotId":0}},{"m_OutputSlot":{"m_Node":{"m_Id":"gain"},"m_SlotId":2},"m_InputSlot":{"m_Node":{"m_Id":"out"},"m_SlotId":0}}]}
+
+{"m_Type":"UnityEditor.ShaderGraph.TimeNode","m_ObjectId":"clock","m_Slots":[{"m_Id":"s1"}]}
+{"m_Type":"UnityEditor.ShaderGraph.AbsoluteNode","m_ObjectId":"abs","m_Slots":[{"m_Id":"s2"},{"m_Id":"s3"}]}
+{"m_Type":"UnityEditor.ShaderGraph.AddNode","m_ObjectId":"gain","m_Slots":[{"m_Id":"s4"},{"m_Id":"s5"},{"m_Id":"s6"}]}
+{"m_Type":"UnityEditor.ShaderGraph.BlockNode","m_ObjectId":"out","m_SerializedDescriptor":"SurfaceDescription.Emission","m_Slots":[{"m_Id":"s7"}]}
+
+{"m_Type":"UnityEditor.ShaderGraph.Vector1MaterialSlot","m_ObjectId":"s1","m_SlotType":1,"m_Id":1,"m_DisplayName":"Sine Time"}
+{"m_Type":"UnityEditor.ShaderGraph.DynamicVectorMaterialSlot","m_ObjectId":"s2","m_SlotType":0,"m_Id":0,"m_DisplayName":"In"}
+{"m_Type":"UnityEditor.ShaderGraph.DynamicVectorMaterialSlot","m_ObjectId":"s3","m_SlotType":1,"m_Id":1,"m_DisplayName":"Out"}
+{"m_Type":"UnityEditor.ShaderGraph.DynamicVectorMaterialSlot","m_ObjectId":"s4","m_SlotType":0,"m_Id":0,"m_DisplayName":"A"}
+{"m_Type":"UnityEditor.ShaderGraph.DynamicVectorMaterialSlot","m_ObjectId":"s5","m_SlotType":0,"m_Id":1,"m_DisplayName":"B","m_Value":{"x":0.65,"y":0.65,"z":0.65,"w":0.65}}
+{"m_Type":"UnityEditor.ShaderGraph.DynamicVectorMaterialSlot","m_ObjectId":"s6","m_SlotType":1,"m_Id":2,"m_DisplayName":"Out"}
+{"m_Type":"UnityEditor.ShaderGraph.ColorRGBMaterialSlot","m_ObjectId":"s7","m_SlotType":0,"m_Id":0,"m_DisplayName":"Emission"}

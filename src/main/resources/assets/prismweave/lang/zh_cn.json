@@ -1,0 +1,16 @@
+{
+  "key.category.prismweave.prism": "棱光 PrismWeave · 特效预览",
+  "key.prismweave.menu": "打开棱光菜单",
+  "key.prismweave.effects": "打开特效开关面板",
+  "key.prismweave.sword": "潮汐剑与剑阵",
+  "key.prismweave.manta": "星潮鳐",
+  "key.prismweave.clip": "粒子回放",
+  "key.prismweave.gpu": "粒子喷泉",
+  "key.prismweave.star_rain": "星雨花火",
+  "key.prismweave.school": "星潮鳐群",
+  "key.prismweave.stats": "模型与粒子统计",
+  "key.prismweave.performance": "粒子性能设置",
+  "key.prismweave.stop_particles": "停止粒子预览",
+  "key.prismweave.pair": "双引擎并排预览",
+  "key.prismweave.quality": "切换世界光影画质"
+}

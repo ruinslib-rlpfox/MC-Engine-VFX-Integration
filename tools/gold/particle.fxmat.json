@@ -1,0 +1,45 @@
+{
+  "format": "Prism.FxMaterial/1",
+  "engine": "UE",
+  "name": "unreal_surface",
+  "material": {
+    "LightingMode": "unlit",
+    "BlendMode": "additive",
+    "ScalarParameterValues": [
+      {
+        "ParameterName": "Opacity",
+        "ParameterValue": 1
+      },
+      {
+        "ParameterName": "EmissiveIntensity",
+        "ParameterValue": 3.8
+      },
+      {
+        "ParameterName": "Falloff",
+        "ParameterValue": 3.4
+      },
+      {
+        "ParameterName": "DepthFadeDistance",
+        "ParameterValue": 16
+      }
+    ],
+    "VectorParameterValues": [
+      {
+        "ParameterName": "TintColor",
+        "ParameterValue": {
+          "R": 1.5,
+          "G": 0.86,
+          "B": 0.32,
+          "A": 1
+        }
+      }
+    ],
+    "BlockLightRadius": 1.5,
+    "BlockLightStrength": 0.35
+  },
+  "notes": [
+    "模型没有加色混合，改用自发光和透明度近似。",
+    "模型预览对普通透明面使用裁切近似；粒子保留原混合。",
+    "使用参数和贴图转换，不执行源引擎的着色器。"
+  ]
+}

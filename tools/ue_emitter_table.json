@@ -1,0 +1,11 @@
+[
+  {
+    "Name":"Ember", "Seed":412, "SpawnRate":48, "Lifetime":0.75,
+    "SpriteSize":14, "Radius":0, "RadialSpeed":0,
+    "VelocityX":20, "VelocityY":30, "VelocityZ":200,
+    "GravityX":0, "GravityY":0, "GravityZ":-460, "Drag":0,
+    "StartR":2, "StartG":0.46, "StartB":0.08, "StartA":1,
+    "EndR":2, "EndG":0.46, "EndB":0.08, "EndA":1,
+    "EndScale":1, "DegreesPerSecond":0
+  }
+]

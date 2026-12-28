@@ -1,0 +1,54 @@
+{
+  "Format": "Prism.Niagara/1",
+  "Seed": 7321,
+  "PreviewRoute": "impact_echo",
+  "Scripts": {
+    "Spawn": {
+      "Code": [
+        {"Id":"initial", "Op":"Velocity"},
+        {"Id":"random", "Op":"Random"},
+        {"Id":"lift", "Op":"Constant", "Value":[0,0,35]},
+        {"Id":"extra", "Op":"Multiply", "Inputs":["random","lift"]},
+        {"Id":"launch", "Op":"Add", "Inputs":["initial","extra"]}
+      ], "Velocity":"launch"
+    },
+    "Update": {
+      "Code": [
+        {"Id":"age", "Op":"NormalizedAge"},
+        {"Id":"wave", "Op":"Sine", "Inputs":["age"]},
+        {"Id":"direction", "Op":"Constant", "Value":[0,60,0]},
+        {"Id":"sway", "Op":"Multiply", "Inputs":["wave","direction"]}
+      ], "Acceleration":"sway"
+    },
+    "Event": {
+      "Code": [
+        {"Id":"in", "Op":"Velocity"},
+        {"Id":"n", "Op":"Normal"},
+        {"Id":"impact", "Op":"Dot", "Inputs":["in","n"]},
+        {"Id":"ratio", "Op":"Constant", "Value":-0.42},
+        {"Id":"strength", "Op":"Multiply", "Inputs":["impact","ratio"]},
+        {"Id":"kick", "Op":"Multiply", "Inputs":["n","strength"]}
+      ], "LaunchVelocity":"kick"
+    }
+  },
+  "Events": {
+    "Triggers":["Collision"], "Count":3, "Lifetime":0.32, "MinSpeed":110,
+    "Spread":82, "Gravity":-395, "SpriteSize":4, "Color":[2.2,0.68,0.12,0.94]
+  },
+  "Modules": [
+    {"Module":"Spawn Rate", "Inputs":{"SpawnRate":640}},
+    {"Module":"Initialize Particle", "Inputs":{"Lifetime":3.2, "SpriteSize":6.5}},
+    {"Module":"Shape Location", "Inputs":{"Shape":"Disc", "Radius":23}},
+    {"Module":"Add Velocity", "Inputs":{"UpSpeed":330, "RadialSpeed":94, "RandomizeUpSpeed":true}},
+    {"Module":"Gravity Force", "Inputs":{"Gravity":[0,0,-395]}},
+    {"Module":"Drag", "Inputs":{"Drag":0.24}},
+    {"Module":"Vortex Force", "Inputs":{"Axis":[0,0,1], "Center":[0,0,36], "Radius":260, "Strength":156, "Falloff":1.5}},
+    {"Module":"Point Attraction Force", "Inputs":{"Center":[0,0,10], "Radius":340, "Strength":140, "Falloff":0.7}},
+    {"Module":"Wind Force", "Inputs":{"Axis":[0,1,0], "Radius":230, "Strength":35}},
+    {"Module":"Solve Forces and Velocity"},
+    {"Module":"Collision", "Inputs":{"WorldBlocks":true, "PlaneHeight":-135, "Radius":2.5, "Restitution":0.66, "Friction":0.16}},
+    {"Module":"Color", "Inputs":{"Start":[0.12,0.94,1,1], "End":[1,0.16,0.48,0.8]}},
+    {"Module":"Scale Sprite Size", "Inputs":{"EndScale":0.48}},
+    {"Module":"Sprite Rotation Rate", "Inputs":{"DegreesPerSecond":90}}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "format": "Prism.Effect/1",
+  "emitter": "niagara/emitter.json",
+  "material": "materials/particle.json"
+}

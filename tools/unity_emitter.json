@@ -1,0 +1,7 @@
+{
+  "format":"Prism.UnityEmitter/1", "version":"校准样例", "object":"Ember",
+  "local":true, "seed":412, "maxParticles":1000,
+  "rateOverTime":48, "startLifetime":0.75, "startSize":0.14,
+  "startColor":[2,0.46,0.08,1],
+  "velocity":[0.3,2,0.2], "acceleration":[0,-4.6,0]
+}

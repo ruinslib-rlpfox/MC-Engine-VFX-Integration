@@ -1,0 +1,14 @@
+{
+  "format": "prismweave.look",
+  "version": 4,
+  "layers": [
+    {
+      "side": "unreal",
+      "material": 0,
+      "finish": {
+        "metallic": 0,
+        "roughness": 0.5
+      }
+    }
+  ]
+}

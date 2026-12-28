@@ -1,0 +1,393 @@
+{
+  "format": "Prism.FxSequence/1",
+  "fps": 60,
+  "length": 240,
+  "loop": true,
+  "tracks": [
+    {
+      "name": "金焰 · UE",
+      "emitter": {
+        "Format": "Prism.Niagara/1",
+        "Seed": 412,
+        "Modules": [
+          {
+            "Module": "SpawnRate",
+            "Inputs": {
+              "SpawnRate": 48
+            }
+          },
+          {
+            "Module": "InitializeParticle",
+            "Inputs": {
+              "Lifetime": 0.75,
+              "SpriteSize": 14,
+              "Color": [
+                2,
+                0.46,
+                0.08,
+                1
+              ]
+            }
+          },
+          {
+            "Module": "AddVelocity",
+            "Inputs": {
+              "Velocity": [
+                20,
+                30,
+                140
+              ],
+              "UpSpeed": 60
+            }
+          },
+          {
+            "Module": "GravityForce",
+            "Inputs": {
+              "Gravity": [
+                0,
+                0,
+                -460
+              ]
+            }
+          },
+          {
+            "Module": "SolveForcesAndVelocity"
+          }
+        ]
+      },
+      "start": 0,
+      "duration": 210,
+      "mute": false,
+      "solo": false,
+      "keys": [
+        {
+          "frame": 0,
+          "channel": "X",
+          "value": -0.9,
+          "ease": "SMOOTH"
+        },
+        {
+          "frame": 160,
+          "channel": "X",
+          "value": 0.9,
+          "ease": "LINEAR"
+        },
+        {
+          "frame": 0,
+          "channel": "ALPHA",
+          "value": 0,
+          "ease": "LINEAR"
+        },
+        {
+          "frame": 16,
+          "channel": "ALPHA",
+          "value": 1,
+          "ease": "HOLD"
+        },
+        {
+          "frame": 165,
+          "channel": "ALPHA",
+          "value": 1,
+          "ease": "SMOOTH"
+        },
+        {
+          "frame": 209,
+          "channel": "ALPHA",
+          "value": 0,
+          "ease": "LINEAR"
+        }
+      ],
+      "material": {
+        "format": "Prism.FxMaterial/1",
+        "engine": "UE",
+        "name": "unreal_surface",
+        "material": {
+          "LightingMode": "unlit",
+          "BlendMode": "additive",
+          "ScalarParameterValues": [
+            {
+              "ParameterName": "Opacity",
+              "ParameterValue": 1
+            },
+            {
+              "ParameterName": "EmissiveIntensity",
+              "ParameterValue": 3.8
+            },
+            {
+              "ParameterName": "Falloff",
+              "ParameterValue": 3.4
+            },
+            {
+              "ParameterName": "DepthFadeDistance",
+              "ParameterValue": 16
+            }
+          ],
+          "VectorParameterValues": [
+            {
+              "ParameterName": "TintColor",
+              "ParameterValue": {
+                "R": 1.5,
+                "G": 0.86,
+                "B": 0.32,
+                "A": 1
+              }
+            }
+          ],
+          "BlockLightRadius": 1.5,
+          "BlockLightStrength": 0.35
+        },
+        "notes": [
+          "模型没有加色混合，改用自发光和透明度近似。",
+          "模型预览对普通透明面使用裁切近似；粒子保留原混合。",
+          "使用参数和贴图转换，不执行源引擎的着色器。"
+        ]
+      }
+    },
+    {
+      "name": "薄荷 · Unity",
+      "emitter": {
+        "format": "Prism.UnityEmitter/1",
+        "version": "校准样例",
+        "object": "Ember",
+        "local": true,
+        "seed": 412,
+        "maxParticles": 1000,
+        "rateOverTime": 48,
+        "startLifetime": 0.75,
+        "startSize": 0.14,
+        "startColor": [
+          2,
+          0.46,
+          0.08,
+          1
+        ],
+        "velocity": [
+          0.3,
+          2,
+          0.2
+        ],
+        "acceleration": [
+          0,
+          -4.6,
+          0
+        ]
+      },
+      "start": 30,
+      "duration": 210,
+      "mute": false,
+      "solo": false,
+      "keys": [
+        {
+          "frame": 0,
+          "channel": "X",
+          "value": 0.9,
+          "ease": "SMOOTH"
+        },
+        {
+          "frame": 130,
+          "channel": "X",
+          "value": -0.9,
+          "ease": "LINEAR"
+        },
+        {
+          "frame": 0,
+          "channel": "Y",
+          "value": 0.3,
+          "ease": "LINEAR"
+        },
+        {
+          "frame": 0,
+          "channel": "ALPHA",
+          "value": 0,
+          "ease": "LINEAR"
+        },
+        {
+          "frame": 16,
+          "channel": "ALPHA",
+          "value": 1,
+          "ease": "HOLD"
+        },
+        {
+          "frame": 160,
+          "channel": "ALPHA",
+          "value": 1,
+          "ease": "SMOOTH"
+        },
+        {
+          "frame": 209,
+          "channel": "ALPHA",
+          "value": 0,
+          "ease": "LINEAR"
+        }
+      ],
+      "material": {
+        "format": "Prism.FxMaterial/1",
+        "engine": "Unity",
+        "name": "薄荷辉光",
+        "material": {
+          "LightingMode": "unlit",
+          "BlendMode": "translucent",
+          "ScalarParameterValues": [
+            {
+              "ParameterName": "Opacity",
+              "ParameterValue": 1
+            },
+            {
+              "ParameterName": "EmissiveIntensity",
+              "ParameterValue": 3.8
+            },
+            {
+              "ParameterName": "Falloff",
+              "ParameterValue": 2.1
+            },
+            {
+              "ParameterName": "DepthFadeDistance",
+              "ParameterValue": 16.0
+            }
+          ],
+          "VectorParameterValues": [
+            {
+              "ParameterName": "TintColor",
+              "ParameterValue": {
+                "R": 0.06,
+                "G": 1.7,
+                "B": 4.5,
+                "A": 0.92
+              }
+            }
+          ],
+          "BlockLightRadius": 0,
+          "BlockLightStrength": 1
+        },
+        "notes": [
+          "模型预览对普通透明面使用裁切近似；粒子保留原混合。",
+          "使用参数和贴图转换，不执行源引擎的着色器。",
+          "模型底色限制在 0 到 1；粒子保留高亮颜色。"
+        ]
+      }
+    },
+    {
+      "name": "交汇 · 混合",
+      "emitter": {
+        "format": "Prism.UnityEmitter/1",
+        "version": "校准样例",
+        "object": "Ember",
+        "local": true,
+        "seed": 412,
+        "maxParticles": 1000,
+        "rateOverTime": 48,
+        "startLifetime": 0.75,
+        "startSize": 0.14,
+        "startColor": [
+          2,
+          0.46,
+          0.08,
+          1
+        ],
+        "velocity": [
+          0.3,
+          2,
+          0.2
+        ],
+        "acceleration": [
+          0,
+          -4.6,
+          0
+        ]
+      },
+      "start": 80,
+      "duration": 70,
+      "mute": false,
+      "solo": false,
+      "keys": [
+        {
+          "frame": 0,
+          "channel": "Y",
+          "value": 0.75,
+          "ease": "SMOOTH"
+        },
+        {
+          "frame": 69,
+          "channel": "Y",
+          "value": 1.2,
+          "ease": "LINEAR"
+        },
+        {
+          "frame": 0,
+          "channel": "SIZE",
+          "value": 0.1,
+          "ease": "SMOOTH"
+        },
+        {
+          "frame": 22,
+          "channel": "SIZE",
+          "value": 2.4,
+          "ease": "SMOOTH"
+        },
+        {
+          "frame": 69,
+          "channel": "SIZE",
+          "value": 0,
+          "ease": "HOLD"
+        },
+        {
+          "frame": 0,
+          "channel": "ALPHA",
+          "value": 1,
+          "ease": "LINEAR"
+        },
+        {
+          "frame": 69,
+          "channel": "ALPHA",
+          "value": 0,
+          "ease": "LINEAR"
+        }
+      ],
+      "material": {
+        "format": "Prism.FxMaterial/1",
+        "engine": "UE",
+        "name": "unreal_surface",
+        "material": {
+          "LightingMode": "unlit",
+          "BlendMode": "additive",
+          "ScalarParameterValues": [
+            {
+              "ParameterName": "Opacity",
+              "ParameterValue": 1
+            },
+            {
+              "ParameterName": "EmissiveIntensity",
+              "ParameterValue": 3.8
+            },
+            {
+              "ParameterName": "Falloff",
+              "ParameterValue": 3.4
+            },
+            {
+              "ParameterName": "DepthFadeDistance",
+              "ParameterValue": 16
+            }
+          ],
+          "VectorParameterValues": [
+            {
+              "ParameterName": "TintColor",
+              "ParameterValue": {
+                "R": 1.5,
+                "G": 0.86,
+                "B": 0.32,
+                "A": 1
+              }
+            }
+          ],
+          "BlockLightRadius": 1.5,
+          "BlockLightStrength": 0.35
+        },
+        "notes": [
+          "模型没有加色混合，改用自发光和透明度近似。",
+          "模型预览对普通透明面使用裁切近似；粒子保留原混合。",
+          "使用参数和贴图转换，不执行源引擎的着色器。"
+        ]
+      }
+    }
+  ]
+}
