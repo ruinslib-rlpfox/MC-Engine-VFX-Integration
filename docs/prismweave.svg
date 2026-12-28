@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title">
+  <title id="title">PrismWeave · RLPFox</title>
+  <defs>
+    <radialGradient id="night" cx="74%" cy="46%" r="77%">
+      <stop stop-color="#223560"/><stop offset=".54" stop-color="#101830"/><stop offset="1" stop-color="#090e20"/>
+    </radialGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#efffff"/><stop offset=".4" stop-color="#6df3fa"/><stop offset="1" stop-color="#5381ee"/>
+    </linearGradient>
+    <linearGradient id="dusk" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#4441ac"/><stop offset=".53" stop-color="#9373ff"/><stop offset="1" stop-color="#ffbbe9"/>
+    </linearGradient>
+    <linearGradient id="edge"><stop stop-color="#69ffeb"/><stop offset=".55" stop-color="#87c5ff"/><stop offset="1" stop-color="#ffb2f8"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="#acd4ff" opacity=".18"/></pattern>
+    <path id="star" d="M0 -11L2 -2L10 0L2 2L0 11L-2 2L-10 0L-2 -2Z"/>
+  </defs>
+  <rect width="1200" height="300" fill="url(#night)"/>
+  <rect x="540" width="660" height="300" fill="url(#grid)"/>
+  <g fill="none" stroke="url(#edge)">
+    <circle cx="891" cy="150" r="122" opacity=".25"/>
+    <circle cx="891" cy="150" r="140" stroke-dasharray="2 9" opacity=".4"/>
+    <path d="M557 315 Q714 -53 907 145 T1254 -42" opacity=".4"/>
+    <path d="M627 -25 Q830 338 989 156 T1241 85" opacity=".35"/>
+    <path d="M552 313 C731 309 747 38 934 150 S1143 272 1245 109" stroke-width="2"/>
+    <path d="M560 337 C739 333 755 62 942 174 S1151 296 1253 133" stroke-width="6" opacity=".28"/>
+  </g>
+  <g stroke-linejoin="round" stroke-width="1.5">
+    <path d="M891 38L992 202L891 265L790 202Z" fill="#212b63" stroke="#a4f7ff"/>
+    <path d="M891 38L891 162L790 202Z" fill="url(#light)" stroke="#dcffff"/>
+    <path d="M891 38L992 202L891 162Z" fill="url(#dusk)" stroke="#e8ddff"/>
+    <path d="M790 202L891 162L891 265Z" fill="#327bd0" stroke="#77e2ff"/>
+    <path d="M891 162L992 202L891 265Z" fill="#49399d" stroke="#cbb8ff"/>
+    <path d="M891 38L844 181L891 265L938 181Z" fill="#f1fbff" opacity=".24"/>
+  </g>
+  <path d="M613 223Q743 279 892 161T1208 81Q1047 47 892 169T613 223Z" fill="url(#edge)"/>
+  <path d="M605 206Q743 270 892 153T1207 62" fill="none" stroke="url(#edge)" stroke-width="1.8"/>
+  <g fill="#eeffff"><use xlink:href="#star" transform="translate(891 162) scale(1.8)"/><use xlink:href="#star" x="735" y="90"/><use xlink:href="#star" x="1085" y="194"/></g>
+  <g fill="#70e8ff"><path d="M691 184h7v7h-7zM784 54h4v4h-4zM1025 242h5v5h-5z"/><circle cx="1067" cy="33" r="3"/></g>
+  <g fill="#fac8ff"><path d="M1000 102h6v6h-6zM1166 132h5v5h-5zM770 257h5v5h-5z"/><circle cx="660" cy="65" r="3"/></g>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="69" y="85" font-size="19" font-weight="bold" letter-spacing="5" fill="#88eede">RLPFox</text>
+    <text x="63" y="177" font-size="84" font-weight="bold" letter-spacing="-4" fill="#f1f7ff">Prism<tspan fill="url(#edge)">Weave</tspan></text>
+    <path d="M71 222h49" stroke="url(#edge)" stroke-width="3"/>
+    <text x="140" y="229" font-size="19" letter-spacing="3" fill="#b4c4e6">MINECRAFT  /  VFX STUDIO</text>
+  </g>
+</svg>
