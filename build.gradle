@@ -1,0 +1,103 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = mod_version
+group = mod_group_id
+base { archivesName = rootProject.name }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+neoForge {
+    version = project.neo_version
+    runs { client { client() }; server { server(); programArgument '--nogui' } }
+    mods { "${mod_id}" { sourceSet(sourceSets.main) } }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// 纯数据回归检查，不启动客户端；输出同时供离屏着色器测试使用。
+sourceSets.create('particleRegression') {
+    java.srcDir 'tests'
+    java.include 'MaterialChecks.java', 'ParticleChecks.java', 'SkinChecks.java', 'PipelineChecks.java',
+        'FabricContactsChecks.java', 'SpringChainChecks.java', 'Layers131Checks.java', 'HemMeshChecks.java',
+        'Physics132Checks.java', 'Moon132Checks.java', 'Prism134Checks.java', 'Fx139Checks.java', 'FxTimelineChecks.java', 'FxPatchChecks.java'
+    compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    runtimeClasspath += compileClasspath
+}
+tasks.register('particleChecks', JavaExec) {
+    dependsOn particleRegressionClasses
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.particleRegression.runtimeClasspath
+    mainClass = 'MaterialChecks'
+    enableAssertions = true
+    def output = layout.buildDirectory.dir('inspection').get().asFile
+    doFirst { output.mkdirs() }
+    args = ['material','emitter','receiver','afterglow'].collect { new File(output, it+'.bin').absolutePath }
+}
+tasks.register('skinChecks', JavaExec) {
+    dependsOn particleRegressionClasses
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.particleRegression.runtimeClasspath
+    mainClass = mod_group_id + '.SkinChecks'
+    enableAssertions = true
+}
+tasks.register('pipelineChecks', JavaExec) {
+    dependsOn particleRegressionClasses
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.particleRegression.runtimeClasspath
+    mainClass = mod_group_id + '.PipelineChecks'
+    enableAssertions = true
+}
+tasks.register('prismDynamicsChecks', JavaExec) {
+    dependsOn particleRegressionClasses
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.particleRegression.runtimeClasspath
+    mainClass = mod_group_id + '.Prism134Checks'
+    enableAssertions = true
+    maxHeapSize = '1536m'
+    args layout.buildDirectory.dir('inspection').get().asFile.absolutePath
+    // 可选的私有压力测试仅在显式指定时运行。
+    def sample = providers.gradleProperty('foxSample')
+    if (sample.isPresent()) args file(sample.get()).absolutePath
+}
+tasks.register('fx139Checks', JavaExec) {
+    dependsOn particleRegressionClasses
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.particleRegression.runtimeClasspath
+    mainClass = mod_group_id + '.Fx139Checks'
+    enableAssertions = true
+    args layout.buildDirectory.dir('inspection/fx139').get().asFile.absolutePath
+}
+tasks.register('fxTimelineChecks', JavaExec) {
+    dependsOn particleRegressionClasses
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.particleRegression.runtimeClasspath
+    mainClass = mod_group_id + '.FxTimelineChecks'
+    enableAssertions = true
+    args layout.buildDirectory.dir('inspection/timeline').get().asFile.absolutePath
+}
+tasks.register('fxPatchChecks', JavaExec) {
+    dependsOn particleRegressionClasses
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.particleRegression.runtimeClasspath
+    mainClass = mod_group_id + '.FxPatchChecks'
+    enableAssertions = true
+    args layout.buildDirectory.dir('inspection/patch').get().asFile.absolutePath
+}
+check.dependsOn particleChecks, skinChecks, pipelineChecks, prismDynamicsChecks, fx139Checks, fxTimelineChecks, fxPatchChecks
+processResources {
+    from(['LICENSE', 'THIRD_PARTY_NOTICES.md']) { into 'META-INF' }
+    from('tools') {
+        // 与公开源码包共用逐文件清单；空清单不能退化为复制整个工具目录。
+        def imports = project.file('tools/jar-files.txt').readLines('UTF-8')
+        if (!imports || imports.any { !it || it.contains('..') || it.contains('*') || it.contains('?') || !project.file("tools/$it").isFile() }) {
+            throw new GradleException('请检查 tools/jar-files.txt：只允许已存在的单个文件')
+        }
+        include imports
+        into "${mod_id}-import"
+    }
+    def props = [minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+                 neo_version: neo_version, loader_version_range: loader_version_range,
+                 mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version]
+    inputs.properties props
+    filteringCharset = 'UTF-8'
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
