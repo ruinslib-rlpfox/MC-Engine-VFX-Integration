@@ -1,0 +1,10 @@
+{
+  "Format":"Prism.Niagara/1", "Seed":412,
+  "Modules":[
+    {"Module":"SpawnRate","Inputs":{"SpawnRate":48}},
+    {"Module":"InitializeParticle","Inputs":{"Lifetime":0.75,"SpriteSize":14,"Color":[2,0.46,0.08,1]}},
+    {"Module":"AddVelocity","Inputs":{"Velocity":[20,30,140],"UpSpeed":60}},
+    {"Module":"GravityForce","Inputs":{"Gravity":[0,0,-460]}},
+    {"Module":"SolveForcesAndVelocity"}
+  ]
+}

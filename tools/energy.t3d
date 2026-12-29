@@ -1,0 +1,30 @@
+Begin Object Name="MaterialExpressionTextureCoordinate_0"
+End Object
+Begin Object Name="MaterialExpressionPanner_0"
+   Coordinate=(Expression=MaterialExpressionTextureCoordinate_0)
+   SpeedX=0.15
+   SpeedY=-0.42
+End Object
+Begin Object Name="MaterialExpressionNoise_0"
+   Position=(Expression=MaterialExpressionPanner_0)
+   Scale=6.5
+   OutputMin=0
+   OutputMax=1
+End Object
+Begin Object Name="MaterialExpressionSmoothStep_0"
+   Value=(Expression=MaterialExpressionNoise_0)
+   ConstMin=0.32
+   ConstMax=0.71
+End Object
+Begin Object Name="MaterialExpressionFresnel_0"
+   Exponent=1.3
+   BaseReflectFraction=0.12
+End Object
+Begin Object Name="MaterialExpressionAdd_0"
+   A=(Expression=MaterialExpressionFresnel_0)
+   B=(Expression=MaterialExpressionSmoothStep_0)
+End Object
+Begin Object Name="MaterialExpressionMultiply_0"
+   A=(Expression=MaterialExpressionAdd_0)
+   ConstB=4
+End Object

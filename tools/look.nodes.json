@@ -1,0 +1,33 @@
+{
+  "format": "prismweave.look",
+  "version": 2,
+  "nodes": [
+    {"id": "progress", "op": "phase"},
+    {"id": "charge", "op": "wave", "args": ["progress"]},
+    {"id": "polish", "op": "mix", "args": [0.58, 0.19, "charge"]},
+    {"id": "edge", "op": "rim"},
+    {"id": "edgeLight", "op": "multiply", "args": ["edge", 1.65]},
+    {"id": "height", "op": "v"},
+    {"id": "rings", "op": "multiply", "args": ["height", 3]},
+    {"id": "travel", "op": "add", "args": ["rings", "progress"]},
+    {"id": "stripe", "op": "wave", "args": ["travel"]},
+    {"id": "thin", "op": "multiply", "args": ["stripe", "stripe"]},
+    {"id": "detail", "op": "add", "args": ["thin", "edgeLight"]},
+    {"id": "aura", "op": "add", "args": ["detail", 0.12]},
+    {"id": "flare", "op": "multiply", "args": ["aura", "charge"]}
+  ],
+  "unreal": {
+    "metallic": 0.7, "anisotropy": 0.78, "angleDegrees": 28,
+    "roughNode": "polish", "glowNode": "flare", "glowColor": [0.04, 0.63, 1]
+  },
+  "unity": {
+    "metallic": 0.42, "anisotropy": 0,
+    "roughNode": "polish", "glowNode": "flare", "glowColor": [1, 0.24, 0.035]
+  },
+  "lights": [
+    {"position": [-2.1, 1.6, 2], "direction": [0.88, -1.6, -2], "innerDegrees": 12, "outerDegrees": 29,
+     "color": [0.09, 0.6, 1], "intensity": 16, "radius": 5, "powerNode": "charge", "shadow": true},
+    {"position": [2.1, 1.6, 2], "direction": [-0.88, -1.6, -2], "innerDegrees": 12, "outerDegrees": 29,
+     "color": [1, 0.32, 0.08], "intensity": 16, "radius": 5, "powerNode": "charge", "shadow": true}
+  ]
+}

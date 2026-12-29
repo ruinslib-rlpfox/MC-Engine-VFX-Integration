@@ -1,0 +1,30 @@
+{
+  "engine": "UE",
+  "name": "unreal_surface",
+  "slot": 0,
+  "slotName": null,
+  "sourceColors": "linear",
+  "blend": "additive",
+  "lighting": "unlit",
+  "mapped": {
+    "EmissiveColor": "EmissiveColor",
+    "EmissiveIntensity": "EmissiveIntensity",
+    "Falloff": "Falloff",
+    "DepthFadeDistance": "DepthFadeDistance",
+    "BlockLightRadius": "BlockLightRadius",
+    "BlockLightStrength": "BlockLightStrength"
+  },
+  "ignored": [],
+  "images": {},
+  "sprite": null,
+  "notes": [
+    "模型没有加色混合，改用自发光和透明度近似。",
+    "模型预览对普通透明面使用裁切近似；粒子保留原混合。",
+    "使用参数和贴图转换，不执行源引擎的着色器。"
+  ],
+  "outputs": [
+    "look.json",
+    "particle.fxmat.json",
+    "surface.json"
+  ]
+}

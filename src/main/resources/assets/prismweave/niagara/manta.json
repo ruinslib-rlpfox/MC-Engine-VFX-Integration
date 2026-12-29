@@ -1,0 +1,20 @@
+{
+  "Format":"Prism.Niagara/1", "Seed":413,
+  "MeshRenderer":{
+    "Model":"prismweave:meshes/manta.skin.json", "Facing":"Velocity",
+    "Scale":1, "Clip":"swim", "RandomPhase":true, "Rate":1.25
+  },
+  "Events":{"Triggers":["Death"],"QueueSize":2,"Count":4,"Lifetime":0.55,"Speed":12,"Spread":46,"Gravity":-22,"SpriteSize":6,"Color":[0.17,0.87,1,0.8]},
+  "Modules":[
+    {"Module":"Spawn Rate","Inputs":{"SpawnRate":4}},
+    {"Module":"Initialize Particle","Inputs":{"Lifetime":4,"SpriteSize":37}},
+    {"Module":"Shape Location","Inputs":{"Shape":"Disc","Radius":105}},
+    {"Module":"Add Velocity","Inputs":{"UpSpeed":55,"RadialSpeed":38,"RandomizeUpSpeed":true}},
+    {"Module":"Vortex Force","Inputs":{"Axis":[0,0,1],"Center":[0,0,80],"Radius":420,"Strength":106,"Falloff":1}},
+    {"Module":"Point Attraction Force","Inputs":{"Center":[0,0,80],"Radius":500,"Strength":73,"Falloff":0.8}},
+    {"Module":"Drag","Inputs":{"Drag":0.28}},
+    {"Module":"Solve Forces and Velocity"},
+    {"Module":"Color","Inputs":{"Start":[0.32,0.92,1,0.68],"End":[0.96,0.38,1,0.52]}},
+    {"Module":"Scale Sprite Size","Inputs":{"EndScale":0.68}}
+  ]
+}

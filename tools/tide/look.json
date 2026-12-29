@@ -1,0 +1,119 @@
+{
+  "format": "prismweave.look",
+  "version": 4,
+  "nodes": [
+    {
+      "id": "t",
+      "op": "time",
+      "args": []
+    },
+    {
+      "id": "x",
+      "op": "u",
+      "args": []
+    },
+    {
+      "id": "y",
+      "op": "v",
+      "args": []
+    },
+    {
+      "id": "u6",
+      "op": "multiply",
+      "args": [
+        "x",
+        6
+      ]
+    },
+    {
+      "id": "v6",
+      "op": "multiply",
+      "args": [
+        "y",
+        6
+      ]
+    },
+    {
+      "id": "slide",
+      "op": "multiply",
+      "args": [
+        "t",
+        0.64
+      ]
+    },
+    {
+      "id": "x1",
+      "op": "add",
+      "args": [
+        "u6",
+        "slide"
+      ]
+    },
+    {
+      "id": "ripples",
+      "op": "noise",
+      "args": [
+        "x1",
+        "v6"
+      ]
+    },
+    {
+      "id": "frost",
+      "op": "mix",
+      "args": [
+        0.055,
+        0.43,
+        "ripples"
+      ]
+    },
+    {
+      "id": "light",
+      "op": "mix",
+      "args": [
+        0.56,
+        1,
+        "ripples"
+      ]
+    },
+    {
+      "id": "edge",
+      "op": "rim",
+      "args": []
+    },
+    {
+      "id": "rimLight",
+      "op": "pow",
+      "args": [
+        "edge",
+        3
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "material": 0,
+      "side": "unreal",
+      "finish": {
+        "metallic": 0,
+        "glass": {
+          "transmission": 0.87,
+          "ior": 1.42,
+          "thickness": 0.13,
+          "tint": [
+            0.32,
+            0.76,
+            0.94
+          ],
+          "transmissionNode": "light"
+        },
+        "roughNode": "frost",
+        "glowNode": "rimLight",
+        "glowColor": [
+          0.14,
+          0.46,
+          0.76
+        ]
+      }
+    }
+  ]
+}

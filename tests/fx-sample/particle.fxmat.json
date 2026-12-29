@@ -1,0 +1,89 @@
+{
+  "format": "Prism.FxMaterial/1",
+  "engine": "UE",
+  "name": "Lagoon",
+  "material": {
+    "LightingMode": "unlit",
+    "BlendMode": "translucent",
+    "ScalarParameterValues": [
+      {
+        "ParameterName": "Opacity",
+        "ParameterValue": 1
+      },
+      {
+        "ParameterName": "EmissiveIntensity",
+        "ParameterValue": 1
+      },
+      {
+        "ParameterName": "Falloff",
+        "ParameterValue": 4
+      },
+      {
+        "ParameterName": "DepthFadeDistance",
+        "ParameterValue": 0
+      },
+      {
+        "ParameterName": "UTiling",
+        "ParameterValue": 1
+      },
+      {
+        "ParameterName": "VTiling",
+        "ParameterValue": 1
+      },
+      {
+        "ParameterName": "UOffset",
+        "ParameterValue": 0
+      },
+      {
+        "ParameterName": "VOffset",
+        "ParameterValue": 0
+      },
+      {
+        "ParameterName": "UScroll",
+        "ParameterValue": 0
+      },
+      {
+        "ParameterName": "VScroll",
+        "ParameterValue": 0
+      },
+      {
+        "ParameterName": "SheetColumns",
+        "ParameterValue": 1
+      },
+      {
+        "ParameterName": "SheetRows",
+        "ParameterValue": 1
+      },
+      {
+        "ParameterName": "SheetFrames",
+        "ParameterValue": 1
+      },
+      {
+        "ParameterName": "SheetFPS",
+        "ParameterValue": 0
+      }
+    ],
+    "VectorParameterValues": [
+      {
+        "ParameterName": "TintColor",
+        "ParameterValue": {
+          "R": 1,
+          "G": 1,
+          "B": 1,
+          "A": 1
+        }
+      }
+    ],
+    "BlockLightRadius": 0,
+    "BlockLightStrength": 1,
+    "TextureParameterValues": [
+      {
+        "ParameterName": "ParticleTexture",
+        "ParameterValue": "prismweave:textures/fx/5776bacad143ad8dc6f9dcf8.png"
+      }
+    ]
+  },
+  "notes": [
+    "使用参数和贴图转换，不执行源引擎的着色器。"
+  ]
+}

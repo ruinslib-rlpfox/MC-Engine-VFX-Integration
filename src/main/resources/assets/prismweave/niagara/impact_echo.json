@@ -1,0 +1,35 @@
+{
+  "Format":"Prism.EventRoute/1",
+  "Triggers":["Collision"],
+  "InheritVelocity":0.8,
+  "NextRoute":"afterglow",
+  "Receiver":{
+    "Format":"Prism.Niagara/1",
+    "Seed":913,
+    "Events":{
+      "Triggers":["Spawn","Death"], "QueueSize":2, "Count":1,
+      "Lifetime":0.18, "Speed":46, "Spread":24, "Gravity":-50,
+      "SpriteSize":4, "Color":[0.38,1.15,2.0,0.76]
+    },
+    "Scripts":{
+      "Spawn":{"Bytecode":{
+        "Format":"VectorVM.Math/1", "Endian":"LE",
+        "Opcodes":{"1":"add"},
+        "Inputs":{"0":"Velocity.X","1":"Velocity.Y","2":"Velocity.Z"},
+        "Constants":[65],
+        "Hex":"01 02 0200 0000 0200 00",
+        "Output":[0,1,2]
+      }}
+    },
+    "Modules":[
+      {"Module":"Initialize Particle","Inputs":{"Lifetime":0.85,"SpriteSize":7}},
+      {"Module":"Add Velocity","Inputs":{"RadialSpeed":48}},
+      {"Module":"Gravity Force","Inputs":{"Gravity":[0,0,-155]}},
+      {"Module":"Drag","Inputs":{"Drag":0.4}},
+      {"Module":"Solve Forces and Velocity"},
+      {"Module":"Collision","Inputs":{"WorldBlocks":true,"PlaneHeight":-135,"Radius":2.5,"Restitution":0.32,"Friction":0.2}},
+      {"Module":"Color","Inputs":{"Start":[0.82,0.45,2.4,0.95],"End":[0.08,0.94,1.2,0.55]}},
+      {"Module":"Scale Sprite Size","Inputs":{"EndScale":0.25}}
+    ]
+  }
+}

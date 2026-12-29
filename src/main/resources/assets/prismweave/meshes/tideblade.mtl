@@ -1,0 +1,44 @@
+newmtl ink
+Kd 0.07451 0.13725 0.24314
+map_Kd #prism
+
+newmtl midnight
+Kd 0.10588 0.25490 0.38431
+map_Kd #prism
+
+newmtl steel
+Kd 0.32549 0.54510 0.63137
+map_Kd #prism
+
+newmtl silver
+Kd 0.73333 0.89804 0.89412
+map_Kd #prism
+
+newmtl brass
+Kd 0.72941 0.43922 0.23922
+map_Kd #prism
+
+newmtl gold
+Kd 1.00000 0.80784 0.47059
+map_Kd #prism
+
+newmtl ivory
+Kd 1.00000 0.94510 0.70980
+map_Kd #prism
+
+newmtl jade
+Kd 0.03137 0.64706 0.58824
+map_Kd #prism
+
+newmtl cyan
+Kd 0.24706 0.98039 0.85882
+map_Kd #prism
+
+newmtl pearl
+Kd 0.79216 1.00000 0.97255
+map_Kd #prism
+
+newmtl tide
+Kd 0.09804 0.61176 0.78039
+map_Kd #prism
+

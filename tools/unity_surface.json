@@ -1,0 +1,6 @@
+{
+  "format":"Prism.Surface/1", "engine":"Unity", "name":"薄荷辉光",
+  "shader":"Universal Render Pipeline/Particles/Unlit", "colors":"linear", "lighting":"unlit", "blend":"alpha",
+  "vectors":[{"name":"_BaseColor","value":[0.06,1.7,4.5,0.92]}],
+  "scalars":[{"name":"_SoftParticlesFarFadeDistance","value":0.16},{"name":"Falloff","value":2.1},{"name":"Intensity","value":3.8}]
+}

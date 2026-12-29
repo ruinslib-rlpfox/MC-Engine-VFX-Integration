@@ -1,0 +1,5 @@
+{
+  "format": "Prism.Effect/1",
+  "emitter": "prism/particles/star_rain.json",
+  "material": "materials/star_veil.json"
+}

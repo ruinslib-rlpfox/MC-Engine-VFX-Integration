@@ -1,0 +1,25 @@
+{
+  "Format":"Prism.EventRoute/1",
+  "Triggers":["Death"],
+  "InheritVelocity":1.0,
+  "Receiver":{
+    "Format":"Prism.Niagara/1",
+    "Seed":157,
+    "Scripts":{
+      "Spawn":{"Bytecode":{
+        "Format":"VectorVM.Legacy/1", "Endian":"LE",
+        "Inputs":{"0":"Velocity.X","1":"Velocity.Y","2":"Velocity.Z"},
+        "Stream":"AwICAAAAAgAA", "ConstantData":"AACgPw==",
+        "Output":[0,1,2]
+      }}
+    },
+    "Modules":[
+      {"Module":"Initialize Particle","Inputs":{"Lifetime":0.46,"SpriteSize":6}},
+      {"Module":"Add Velocity","Inputs":{"RadialSpeed":26}},
+      {"Module":"Drag","Inputs":{"Drag":0.75}},
+      {"Module":"Solve Forces and Velocity"},
+      {"Module":"Color","Inputs":{"Start":[2.2,1.52,0.42,0.95],"End":[1.05,0.32,0.05,0.35]}},
+      {"Module":"Scale Sprite Size","Inputs":{"EndScale":0.12}}
+    ]
+  }
+}

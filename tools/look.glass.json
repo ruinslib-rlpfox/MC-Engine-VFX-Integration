@@ -1,0 +1,15 @@
+{
+  "format": "prismweave.look",
+  "version": 4,
+  "nodes": [
+    {"id":"beat","op":"phase"},
+    {"id":"pulse","op":"wave","args":["beat"]},
+    {"id":"spark","op":"multiply","args":["pulse",0.45]}
+  ],
+  "layers": [
+    {"material":0,"finish":{"metallic":0,"roughness":0.1,"emissionScale":0}},
+    {"side":"unreal","material":0,"finish":{"glass":{"transmission":0.95,"ior":1.52,"thickness":0.32,"tint":[0.28,0.82,1],"absorption":0.7,"dispersion":0.025}}},
+    {"side":"unity","material":0,"finish":{"roughness":0.48,"glass":{"transmission":0.89,"ior":1.46,"thickness":0.4,"tint":[1,0.62,0.22]}}},
+    {"material":1,"finish":{"metallic":0.84,"roughness":0.24,"emissionScale":1.2,"glowNode":"spark","glowColor":[0.48,0.77,1]}}
+  ]
+}

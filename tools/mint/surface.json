@@ -1,0 +1,33 @@
+{
+  "format": "Prism.GltfSlot/1",
+  "images": [],
+  "extensionsUsed": [
+    "KHR_materials_unlit"
+  ],
+  "material": {
+    "name": "薄荷辉光",
+    "pbrMetallicRoughness": {
+      "baseColorFactor": [
+        0.06,
+        1.0,
+        1.0,
+        0.92
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5
+    },
+    "alphaMode": "BLEND",
+    "extras": {
+      "prismPacking": "gltf",
+      "prismFlipNormalY": false
+    },
+    "emissiveFactor": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "extensions": {
+      "KHR_materials_unlit": {}
+    }
+  }
+}

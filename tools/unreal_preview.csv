@@ -1,0 +1,7 @@
+#prism unreal 30
+Frame,Particles.ID.Index,Particles.ID.AcquireTag,Particles.Position.X,Particles.Position.Y,Particles.Position.Z,Particles.SpriteSize.X,Particles.SpriteSize.Y,Particles.SpriteRotation,Particles.Color.R,Particles.Color.G,Particles.Color.B,Particles.Color.A
+0,7,91,0,-60,0,18,46,350,0.12,0.85,1,1
+15,7,91,20,0,60,30,54,10,1,0.6,0.1,1
+30,7,91,0,60,0,18,46,90,0.12,0.85,1,1
+45,7,91,-20,0,-60,30,54,180,1,0.6,0.1,1
+60,7,91,0,-60,0,18,46,350,0.12,0.85,1,1

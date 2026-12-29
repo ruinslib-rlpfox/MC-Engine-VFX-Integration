@@ -1,0 +1,12 @@
+{
+  "Properties": {
+    "LightingMode":"unlit", "BlendMode":"BLEND_Additive",
+    "BlockLightRadius":1.5, "BlockLightStrength":0.35,
+    "VectorParameterValues":[{"ParameterInfo":{"Name":"EmissiveColor"},"ParameterValue":{"R":1.5,"G":0.86,"B":0.32,"A":1}}],
+    "ScalarParameterValues":[
+      {"ParameterName":"EmissiveIntensity","ParameterValue":3.8},
+      {"ParameterName":"Falloff","ParameterValue":3.4},
+      {"ParameterName":"DepthFadeDistance","ParameterValue":16}
+    ]
+  }
+}

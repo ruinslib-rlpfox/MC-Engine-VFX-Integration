@@ -1,0 +1,277 @@
+{
+  "format": "Prism.FxSequence/1",
+  "fps": 60,
+  "length": 360,
+  "loop": true,
+  "tracks": [
+    {
+      "name": "潮汐玻璃",
+      "emitter": {
+        "format": "Prism.Particles/1",
+        "space": "minecraft",
+        "seed": 121,
+        "rate": 0.125,
+        "lifetime": 8,
+        "radius": 0,
+        "spread": 0,
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "acceleration": [
+          0,
+          0,
+          0
+        ],
+        "drag": 0,
+        "size": 2.6,
+        "endScale": 1,
+        "spin": 0,
+        "startColor": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "endColor": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      "start": 0,
+      "duration": 360,
+      "mute": false,
+      "solo": false,
+      "keys": [],
+      "material": {
+        "format": "Prism.FxMaterial/1",
+        "engine": "棱光",
+        "name": "潮汐玻璃",
+        "notes": [
+          "菱形切面映出流动的青紫波纹，不采样场景背景。"
+        ],
+        "material": {
+          "LightingMode": "unlit",
+          "BlendMode": "translucent",
+          "Graph": {
+            "Nodes": [
+              {
+                "Id": "v0",
+                "Op": "Constant",
+                "Value": 1
+              },
+              {
+                "Id": "v1",
+                "Op": "Diamond",
+                "Inputs": [
+                  "v0"
+                ]
+              },
+              {
+                "Id": "v2",
+                "Op": "Time"
+              },
+              {
+                "Id": "v3",
+                "Op": "TextureCoordinate"
+              },
+              {
+                "Id": "v4",
+                "Op": "Constant",
+                "Value": 4
+              },
+              {
+                "Id": "v5",
+                "Op": "Noise",
+                "Inputs": [
+                  "v3",
+                  "v4"
+                ]
+              },
+              {
+                "Id": "v6",
+                "Op": "Multiply",
+                "Inputs": [
+                  "v1",
+                  "v4"
+                ]
+              },
+              {
+                "Id": "v7",
+                "Op": "Constant",
+                "Value": 0.34
+              },
+              {
+                "Id": "v8",
+                "Op": "Multiply",
+                "Inputs": [
+                  "v5",
+                  "v7"
+                ]
+              },
+              {
+                "Id": "v9",
+                "Op": "Add",
+                "Inputs": [
+                  "v6",
+                  "v8"
+                ]
+              },
+              {
+                "Id": "v10",
+                "Op": "Constant",
+                "Value": 0.5
+              },
+              {
+                "Id": "v11",
+                "Op": "Multiply",
+                "Inputs": [
+                  "v2",
+                  "v10"
+                ]
+              },
+              {
+                "Id": "v12",
+                "Op": "Subtract",
+                "Inputs": [
+                  "v9",
+                  "v11"
+                ]
+              },
+              {
+                "Id": "v13",
+                "Op": "Sine",
+                "Inputs": [
+                  "v12"
+                ]
+              },
+              {
+                "Id": "v14",
+                "Op": "SmoothStep",
+                "Inputs": [
+                  "v7",
+                  "v0",
+                  "v13"
+                ]
+              },
+              {
+                "Id": "v15",
+                "Op": "Constant",
+                "Value": [
+                  0.035,
+                  0.38,
+                  0.62
+                ]
+              },
+              {
+                "Id": "v16",
+                "Op": "Constant",
+                "Value": [
+                  1.05,
+                  0.61,
+                  1.8
+                ]
+              },
+              {
+                "Id": "v17",
+                "Op": "LinearInterpolate",
+                "Inputs": [
+                  "v15",
+                  "v16",
+                  "v14"
+                ]
+              },
+              {
+                "Id": "v18",
+                "Op": "Constant",
+                "Value": 0.27
+              },
+              {
+                "Id": "v19",
+                "Op": "Constant",
+                "Value": 0.66
+              },
+              {
+                "Id": "v20",
+                "Op": "Multiply",
+                "Inputs": [
+                  "v14",
+                  "v19"
+                ]
+              },
+              {
+                "Id": "v21",
+                "Op": "Add",
+                "Inputs": [
+                  "v18",
+                  "v20"
+                ]
+              },
+              {
+                "Id": "v22",
+                "Op": "Constant",
+                "Value": 0
+              },
+              {
+                "Id": "v23",
+                "Op": "Constant",
+                "Value": 0.065
+              },
+              {
+                "Id": "v24",
+                "Op": "SmoothStep",
+                "Inputs": [
+                  "v22",
+                  "v23",
+                  "v1"
+                ]
+              },
+              {
+                "Id": "v25",
+                "Op": "Multiply",
+                "Inputs": [
+                  "v21",
+                  "v24"
+                ]
+              },
+              {
+                "Id": "v26",
+                "Op": "ParticleColor"
+              },
+              {
+                "Id": "v27",
+                "Op": "Multiply",
+                "Inputs": [
+                  "v17",
+                  "v26"
+                ]
+              },
+              {
+                "Id": "v28",
+                "Op": "A",
+                "Inputs": [
+                  "v26"
+                ]
+              },
+              {
+                "Id": "v29",
+                "Op": "Multiply",
+                "Inputs": [
+                  "v25",
+                  "v28"
+                ]
+              }
+            ],
+            "Outputs": {
+              "EmissiveColor": "v27",
+              "Opacity": "v29"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

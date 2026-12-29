@@ -1,0 +1,45 @@
+{
+  "format": "Prism.FxMaterial/1",
+  "engine": "Unity",
+  "name": "薄荷辉光",
+  "material": {
+    "LightingMode": "unlit",
+    "BlendMode": "translucent",
+    "ScalarParameterValues": [
+      {
+        "ParameterName": "Opacity",
+        "ParameterValue": 1
+      },
+      {
+        "ParameterName": "EmissiveIntensity",
+        "ParameterValue": 3.8
+      },
+      {
+        "ParameterName": "Falloff",
+        "ParameterValue": 2.1
+      },
+      {
+        "ParameterName": "DepthFadeDistance",
+        "ParameterValue": 16.0
+      }
+    ],
+    "VectorParameterValues": [
+      {
+        "ParameterName": "TintColor",
+        "ParameterValue": {
+          "R": 0.06,
+          "G": 1.7,
+          "B": 4.5,
+          "A": 0.92
+        }
+      }
+    ],
+    "BlockLightRadius": 0,
+    "BlockLightStrength": 1
+  },
+  "notes": [
+    "模型预览对普通透明面使用裁切近似；粒子保留原混合。",
+    "使用参数和贴图转换，不执行源引擎的着色器。",
+    "模型底色限制在 0 到 1；粒子保留高亮颜色。"
+  ]
+}

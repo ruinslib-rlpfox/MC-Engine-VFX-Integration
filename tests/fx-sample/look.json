@@ -1,0 +1,24 @@
+{
+  "format": "prismweave.look",
+  "version": 4,
+  "layers": [
+    {
+      "side": "unreal",
+      "material": 0,
+      "finish": {
+        "metallic": 0,
+        "roughness": 0.21,
+        "glass": {
+          "transmission": 0.82,
+          "ior": 1.42,
+          "thickness": 0.16,
+          "tint": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}
